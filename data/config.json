@@ -1,0 +1,41 @@
+{
+"registry": [
+ {"county":"Orange","state":"FL","list_type":"code_violation","office":"City of Orlando Code Enforcement","source_url":"https://data.cityoforlando.net/resource/k6e8-nw6w.json","report_type":"Code Enforcement Cases (open, lien, code board)","filters":"Opened since 2026-06-01; single-family parcels","retrieval_method":"api","frequency":"daily","request_only":false,"terms_checked":"","status":"live"},
+ {"county":"Orange","state":"FL","list_type":"tax_roll","office":"Florida Department of Revenue","source_url":"https://floridarevenue.com/property/Pages/DataPortal_RequestAssessmentRollGISData.aspx","report_type":"2026 Final NAL roll, county 58","filters":"DOR use code 001 (single family)","retrieval_method":"bulk_download","frequency":"on release","request_only":false,"terms_checked":"","status":"live"},
+ {"county":"Orange","state":"FL","list_type":"preforeclosure","office":"Orange County Comptroller, Official Records","source_url":"https://www.occompt.com/","report_type":"LIS PENDENS","filters":"Recorded yesterday; residential","retrieval_method":"vendor","frequency":"daily","request_only":false,"terms_checked":"","status":"vendor"},
+ {"county":"Orange","state":"FL","list_type":"tax_delinquent","office":"Orange County Tax Collector","source_url":"https://www.octaxcol.com/","report_type":"Unpaid real estate taxes","filters":"Tax years 2024–2025","retrieval_method":"records_request","frequency":"monthly","request_only":true,"terms_checked":"","status":"request"},
+ {"county":"Orange","state":"FL","list_type":"probate","office":"Orange County Clerk of Courts","source_url":"https://www.myorangeclerk.com/","report_type":"Estate / probate cases","filters":"Filed in last 30 days","retrieval_method":"vendor","frequency":"daily","request_only":false,"terms_checked":"","status":"vendor"},
+ {"county":"Duval","state":"FL","list_type":"tax_roll","office":"Florida Department of Revenue","source_url":"https://floridarevenue.com/property/Pages/DataPortal_RequestAssessmentRollGISData.aspx","report_type":"2026 Final NAL roll, county 26","filters":"DOR use code 001","retrieval_method":"bulk_download","frequency":"on release","request_only":false,"terms_checked":"","status":"ready"},
+ {"county":"Duval","state":"FL","list_type":"preforeclosure","office":"Duval County Clerk, Official Records","source_url":"https://www.duvalclerk.com/","report_type":"LIS PENDENS","filters":"Recorded yesterday","retrieval_method":"vendor","frequency":"daily","request_only":false,"terms_checked":"","status":"vendor"},
+ {"county":"Duval","state":"FL","list_type":"code_violation","office":"City of Jacksonville Municipal Code Compliance","source_url":"https://www.jacksonville.gov/","report_type":"Open code cases","filters":"Open; residential","retrieval_method":"records_request","frequency":"weekly","request_only":true,"terms_checked":"","status":"request"},
+ {"county":"Duval","state":"FL","list_type":"tax_delinquent","office":"Duval County Tax Collector","source_url":"https://www.duvaltaxcollector.net/","report_type":"Unpaid real estate taxes","filters":"Tax years 2024–2025","retrieval_method":"records_request","frequency":"monthly","request_only":true,"terms_checked":"","status":"request"},
+ {"county":"St. Lucie","state":"FL","list_type":"tax_roll","office":"Florida Department of Revenue","source_url":"https://floridarevenue.com/property/Pages/DataPortal_RequestAssessmentRollGISData.aspx","report_type":"2026 Final NAL roll, county 66","filters":"DOR use code 001","retrieval_method":"bulk_download","frequency":"on release","request_only":false,"terms_checked":"","status":"ready"},
+ {"county":"St. Lucie","state":"FL","list_type":"preforeclosure","office":"St. Lucie County Clerk, Official Records","source_url":"https://www.stlucieclerk.gov/","report_type":"LIS PENDENS","filters":"Recorded yesterday","retrieval_method":"vendor","frequency":"daily","request_only":false,"terms_checked":"","status":"vendor"},
+ {"county":"St. Lucie","state":"FL","list_type":"tax_delinquent","office":"St. Lucie County Tax Collector","source_url":"https://www.tcslc.com/","report_type":"Unpaid real estate taxes","filters":"Tax years 2024–2025","retrieval_method":"records_request","frequency":"monthly","request_only":true,"terms_checked":"","status":"request"}
+],
+"nextwave": [
+ {"state":"MI","county":"Wayne","feed":"Detroit Blight Violations (daily)","url":"https://detroitdata.org/dataset/blight-violations1"},
+ {"state":"KY","county":"Jefferson","feed":"Louisville Property Maintenance Violations","url":"https://catalog.data.gov/dataset/louisville-metro-ky-property-maintenance-inspection-violations"},
+ {"state":"IL","county":"Cook","feed":"Chicago Building Violations (Socrata)","url":"https://catalog.data.gov/dataset/building-violations"},
+ {"state":"WI","county":"Statewide","feed":"WCCA circuit court foreclosure cases","url":"https://wicourts.gov/casesearch.htm"},
+ {"state":"AL","county":"Statewide","feed":"AlabamaPublicNotices.com foreclosure notices","url":"https://alabamapublicnotices.com"},
+ {"state":"IN","county":"Statewide","feed":"MyCase foreclosure filings","url":"https://public.courts.in.gov/mycase/Link/Help"}
+],
+"modules": [
+ {"n":1,"name":"Data extraction","agent":"","status":"live","trigger":"Daily 6:00 AM","cost":0,"note":"Orlando code cases + FL DOR roll running; vendor feeds pending"},
+ {"n":2,"name":"Clean, dedupe, match","agent":"","status":"live","trigger":"After each pull","cost":0,"note":"Parcel ID is the master key (98.6% match rate)"},
+ {"n":3,"name":"Property score","agent":"","status":"live","trigger":"After match","cost":0,"note":"0–100 on distress, stacking, equity, absentee, price, owner type"},
+ {"n":4,"name":"Skip tracing","agent":"","status":"stub","trigger":"Score ≥ cutoff","cost":210,"note":"Queue built; vendor API key needed"},
+ {"n":5,"name":"Compliance gate","agent":"","status":"live","trigger":"Before any outreach","cost":45,"note":"DNC, consent, quiet hours, state flags; DNC scrub vendor pending"},
+ {"n":6,"name":"Outreach and nurturing","agent":"Agent 2","status":"demo","trigger":"Cleared records, 8:00 AM","cost":150,"note":"Scripts and cadence built; GoHighLevel connection pending"},
+ {"n":7,"name":"Seller qualification","agent":"Agent 3","status":"live","trigger":"Any reply","cost":60,"note":"AI qualifier working in the portal"},
+ {"n":8,"name":"Underwriting and offer prep","agent":"","status":"live","trigger":"Lead turns HOT","cost":0,"note":"MAO calculator + AI offer write-up; comps vendor pending"},
+ {"n":9,"name":"Geo farming","agent":"","status":"planned","trigger":"Monthly","cost":0,"note":"Phase 5"},
+ {"n":10,"name":"Digital ads","agent":"","status":"planned","trigger":"Weekly","cost":0,"note":"Phase 5; Meta housing special ad category"},
+ {"n":11,"name":"Agent outreach (5-5-5)","agent":"","status":"planned","trigger":"Daily","cost":0,"note":"Phase 5"},
+ {"n":12,"name":"Dispositions","agent":"Agent 4","status":"demo","trigger":"Under contract","cost":0,"note":"Buyer matching + deal sheet"},
+ {"n":13,"name":"Market Scout","agent":"Agent 1","status":"live","trigger":"Monthly","cost":0,"note":"Redfin + Census scoring live"},
+ {"n":14,"name":"KPI tracking","agent":"","status":"demo","trigger":"Live","cost":0,"note":"Dashboard built; CRM reporting connection pending"}
+],
+"costs": {"Cold email":150,"VA call":500,"Direct mail":620,"Meta lead form":900,"SMS reply (opted in)":40,"Driving for dollars":80,"Agent 5-5-5":0}
+}
